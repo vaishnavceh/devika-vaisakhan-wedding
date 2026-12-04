@@ -6,6 +6,7 @@ import { Section01Hero } from './sections/Section01Hero';
 import { Section02Invitation } from './sections/Section02Invitation';
 import { Section03Ceremony } from './sections/Section03Ceremony';
 import { Section04Reception } from './sections/Section04Reception';
+import { SectionMoments } from './sections/SectionMoments';
 import { Section05Countdown } from './sections/Section05Countdown';
 import { Section06Blessings } from './sections/Section06Blessings';
 import { Section07Closing } from './sections/Section07Closing';
@@ -38,6 +39,9 @@ export const App: React.FC = () => {
 
         {/* Section 04: An Evening of Celebration (Wedding Reception) */}
         <Section04Reception reception={data.events.reception} />
+
+        {/* Section 04b: Moments of Celebration (Wedding Film) */}
+        <SectionMoments video={data.video} />
 
         {/* Section 05: Muhurtham Countdown */}
         <Section05Countdown targetIso={data.countdown.targetIso} />

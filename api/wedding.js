@@ -72,6 +72,16 @@ export default function handler(req, res) {
             'Auspicious Muhurtham occurs precisely between 12:05 PM and 12:25 PM.',
         },
       },
+      video: {
+        id: 'moments',
+        title: 'Moments of Celebration',
+        tagline: 'Pranayam • Wedding Film',
+        description:
+          'A cherished glimpse into the smiles, love, and timeless celebrations leading to the sacred union.',
+        videoUrl: '/videos/wedding-moments.mp4',
+        posterUrl: '/videos/wedding-moments-poster.jpg',
+        durationLabel: '0:50',
+      },
       countdown: {
         targetIso: '2026-12-06T12:05:00+05:30',
         timezone: 'Asia/Kolkata',

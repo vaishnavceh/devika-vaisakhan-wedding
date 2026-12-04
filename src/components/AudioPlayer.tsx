@@ -159,10 +159,21 @@ export const AudioPlayer: React.FC = () => {
     const handlePlay = () => {
       setIsPlaying(true);
       setShowAutoplayPrompt(false);
+      window.dispatchEvent(new CustomEvent('wedding:audio-play'));
     };
 
     const handlePause = () => {
       setIsPlaying(false);
+    };
+
+    // Pause background music when the wedding film starts playing with sound
+    const handleWeddingVideoPlay = () => {
+      if (!audio.paused) {
+        audio.pause();
+        setIsPlaying(false);
+      }
+      isManuallyPausedRef.current = true;
+      setShowAutoplayPrompt(false);
     };
 
     audio.addEventListener('loadedmetadata', handleLoadedMetadata);
@@ -170,6 +181,7 @@ export const AudioPlayer: React.FC = () => {
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
     audio.addEventListener('timeupdate', handleTimeUpdate);
+    window.addEventListener('wedding:video-play', handleWeddingVideoPlay);
 
     // 1. Attempt immediate autoplay when website is loaded
     if (!hasAttemptedAutoplayRef.current) {
@@ -185,7 +197,12 @@ export const AudioPlayer: React.FC = () => {
       if (isManuallyPausedRef.current) return;
 
       removeListeners();
-      if (e && e.target && (e.target as HTMLElement).closest('aside[aria-label="Wedding Ambient Audio"]')) {
+      const target = e?.target;
+      if (
+        target instanceof Element &&
+        (target.closest('aside[aria-label="Wedding Ambient Audio"]') ||
+          target.closest('#moments'))
+      ) {
         return;
       }
       playAudio().catch(() => {});
@@ -211,6 +228,7 @@ export const AudioPlayer: React.FC = () => {
       audio.removeEventListener('play', handlePlay);
       audio.removeEventListener('pause', handlePause);
       audio.removeEventListener('timeupdate', handleTimeUpdate);
+      window.removeEventListener('wedding:video-play', handleWeddingVideoPlay);
       removeListeners();
     };
   }, [playAudio, handleTimeUpdate]);

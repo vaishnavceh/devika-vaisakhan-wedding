@@ -9,7 +9,7 @@ export const Navigation: React.FC = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 120);
 
-      const sections = ['invitation', 'ceremony', 'reception', 'countdown', 'blessings'];
+      const sections = ['invitation', 'ceremony', 'reception', 'moments', 'countdown', 'blessings'];
       const scrollPos = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -42,6 +42,7 @@ export const Navigation: React.FC = () => {
     { id: 'invitation', label: 'Invitation' },
     { id: 'ceremony', label: 'Ceremony' },
     { id: 'reception', label: 'Reception' },
+    { id: 'moments', label: 'Highlights' },
     { id: 'countdown', label: 'Countdown' },
     { id: 'blessings', label: 'Blessings' },
   ];
@@ -49,9 +50,9 @@ export const Navigation: React.FC = () => {
   return (
     <nav
       aria-label="Wedding Sections"
-      className="fixed top-4 left-1/2 transform -translate-x-1/2 z-40 transition-all duration-300 max-w-[92vw]"
+      className="fixed top-4 left-1/2 transform -translate-x-1/2 z-40 transition-all duration-300 max-w-[96vw] sm:max-w-[92vw]"
     >
-      <div className="flex items-center gap-1 sm:gap-2 px-3 py-1.5 rounded-full bg-ivory-50/90 backdrop-blur-md border border-gold-500/35 shadow-heirloom text-xs">
+      <div className="flex items-center gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-ivory-50/95 backdrop-blur-md border border-gold-500/35 shadow-heirloom text-xs overflow-x-auto max-w-full scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none]">
         <Sparkles className="w-3 h-3 text-gold-600 hidden sm:inline ml-1" />
         {navItems.map((item) => (
           <button

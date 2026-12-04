@@ -14,6 +14,16 @@ export interface WeddingEvent {
   orderNote?: string;
 }
 
+export interface WeddingVideo {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string;
+  videoUrl: string;
+  posterUrl: string;
+  durationLabel?: string;
+}
+
 export interface WeddingData {
   invitationTitle: string;
   theme: string;
@@ -48,6 +58,7 @@ export interface WeddingData {
     reception: WeddingEvent;
     ceremony: WeddingEvent;
   };
+  video: WeddingVideo;
   countdown: {
     targetIso: string;
     timezone: string;
@@ -140,6 +151,20 @@ export const initialWeddingData: WeddingData = {
       orderNote:
         "The auspicious Muhurtham occurs precisely between 12:05 PM and 12:25 PM.",
     },
+  },
+  video: {
+    id: "moments",
+    title: "Moments of Celebration",
+    tagline: "Pranayam • Wedding Film",
+    description:
+      "A cherished glimpse into the smiles, love, and timeless celebrations leading to the sacred union.",
+    videoUrl:
+      import.meta.env.VITE_WEDDING_VIDEO_URL ||
+      "/videos/wedding-moments.mp4",
+    posterUrl:
+      import.meta.env.VITE_WEDDING_VIDEO_POSTER_URL ||
+      "/videos/wedding-moments-poster.jpg",
+    durationLabel: "0:50",
   },
   countdown: {
     targetIso: "2026-12-06T12:05:00+05:30",
